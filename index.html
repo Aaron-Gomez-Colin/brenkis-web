@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Brenkis — Realza tu belleza, renueva tu esencia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--rosa:#ffdfe6;--rosa-osc:#f6c6d2;--dorado:linear-gradient(90deg,#fff3d6,#ffd98a);}
+        body{font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+        h1,h2,h3{font-family:'Playfair Display',serif}
+
+        /* Splash */
+        .splash{position:fixed;inset:0;background:linear-gradient(180deg,var(--rosa) 0%,#fff 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:60;transition:opacity .8s ease,visibility .8s ease}
+        .splash.hidden{opacity:0;visibility:hidden}
+        .splash .logo{width:180px;height:180px;border-radius:16px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,0.08);animation:logoPulse 2.8s ease-in-out infinite}
+        .sparkles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,0.6) 1px, transparent 1px);background-size:40px 40px;opacity:.25;mix-blend-mode:screen;filter:blur(6px)}
+        @keyframes logoPulse{0%{transform:scale(0.98);opacity:.9}50%{transform:scale(1.03);opacity:1}100%{transform:scale(0.98);opacity:.95}}
+
+        /* Elegant buttons */
+        .btn-primary{background:linear-gradient(90deg,#ff9db8,#ffd6e0);border:1px solid rgba(255,215,160,.6);color:#6b1630;padding:.8rem 1.6rem;border-radius:999px;font-weight:600;box-shadow:0 6px 24px rgba(255,157,184,.12);transition:all .28s ease}
+        .btn-primary:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(255,157,184,.18)}
+
+        /* Card hover */
+        .service-card{background:linear-gradient(180deg,#fff,#fffefc);border-radius:14px;padding:1.25rem;border:1px solid rgba(255,209,220,.6);transition:transform .35s ease,box-shadow .35s ease}
+        .service-card:hover{transform:translateY(-10px);box-shadow:0 24px 60px rgba(220,140,160,.14)}
+
+        /* tab active */
+        .tab-btn{padding:.6rem .9rem;border-radius:999px;border:1px solid transparent;background:transparent;color:#6b1630;font-weight:600}
+        .tab-btn.active{background:linear-gradient(90deg,#fff6f8,#fff);border:1px solid rgba(255,180,200,.6);box-shadow:0 8px 20px rgba(255,200,220,.08)}
+
+        /* footer */
+        .gold-accent{background:linear-gradient(90deg,#fff8ef,#fff1d9);border-radius:10px}
+
+        /* Gallery cards */
+        .gallery-card{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(220,140,160,.12);transition:transform .35s ease}
+        .gallery-card img{width:100%;height:280px;object-fit:cover;transition:transform .35s ease}
+        .gallery-card:hover img{transform:scale(1.08)}
+        .gallery-card-title{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(107,22,48,.85) 100%);padding:1.5rem 1rem;color:#fff;font-weight:600;font-size:.95rem}
+
+        @media (min-width:768px){.splash .logo{width:220px;height:220px}}
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+<!-- Splash Screen -->
+<div id="splash" class="splash">
+    <div class="sparkles" aria-hidden></div>
+    <div class="logo mb-6 shadow-lg">
+        <img src="imagenes/brenkis-logo.jpeg" alt="Brenkis" class="w-full h-full object-cover">
+    </div>
+    <div class="text-center mb-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-pink-600">Brenkis</h2>
+        <p class="text-sm text-gray-600">Realza tu belleza, renueva tu esencia</p>
+    </div>
+    <button id="enterBtn" class="btn-primary">ENTRAR</button>
+</div>
+
+<!-- Header / Hero -->
+<header class="pt-16 pb-8">
+    <nav class="max-w-6xl mx-auto px-6 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+            <img src="imagenes/brenkis-logo.jpeg" alt="Brenkis" class="w-14 h-14 rounded-md object-cover shadow">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold">Brenkis</h1>
+                <p class="text-xs text-gray-500">Realza tu belleza, renueva tu esencia</p>
+            </div>
+        </div>
+        <div class="hidden md:flex items-center gap-4">
+            <a href="#servicios" class="tab-btn">Servicios</a>
+            <a href="#contacto" class="tab-btn">Contacto</a>
+            <a href="#" onclick="contactWhatsApp('Reserva')" class="btn-primary">Agendar Cita</a>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero principal -->
+<section class="bg-white">
+    <div class="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-8 items-center">
+        <div>
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">Brenkis</h2>
+            <p class="text-lg text-gray-600 mb-6">Realza tu belleza, renueva tu esencia — tratamientos médicos y estéticos de lujo en un entorno pulcro y refinado.</p>
+            <div class="flex gap-4">
+                <button onclick="contactWhatsApp('Agendar Cita')" class="btn-primary">Agendar Cita</button>
+                <a href="#servicios" class="px-4 py-2 rounded-full border border-transparent text-sm font-medium text-pink-600 bg-pink-50">Ver Servicios</a>
+<a href="resultados.html" class="bg-white hover:bg-pink-50 border border-pink-300 text-pink-700 px-6 py-3 rounded-full font-semibold shadow-sm transition-all transform hover:scale-105">
+    Ver Resultados
+</a>
+            </div>
+        </div>
+        <div class="relative">
+            <div class="gold-accent p-6 shadow-lg">
+                <img src="imagenes/brenkis-logo.jpeg" alt="Brenkis" class="w-full rounded-lg object-cover h-64 md:h-80">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Servicios (pestañas y tarjetas) -->
+<section id="servicios" class="py-16 bg-gradient-to-b from-white to-pink-50">
+    <div class="max-w-6xl mx-auto px-6">
+        <h3 class="text-3xl font-bold mb-6 text-center">Nuestros Servicios</h3>
+        <div class="flex justify-center gap-3 mb-8 flex-wrap">
+            <button class="tab-btn active" data-tab="faciales">Faciales</button>
+            <button class="tab-btn" data-tab="procedimientos">Procedimientos</button>
+            <button class="tab-btn" data-tab="corporales">Corporales</button>
+            <button class="tab-btn" data-tab="uñas">Uñas</button>
+            <button class="tab-btn" data-tab="mirada">Mirada</button>
+        </div>
+
+        <div id="tabs" class="space-y-6">
+            <!-- Faciales -->
+            <div class="tab-panel" data-panel="faciales">
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="service-card">
+                        <div class="flex items-center gap-4 mb-3"><i class="fa-solid fa-face-smile text-pink-400 text-2xl"></i><h4 class="font-semibold">Faciales Avanzados</h4></div>
+                        <p class="text-sm text-gray-600">Rejuvenecimiento Facial, Hilos Tensores Absorbibles, Hydralips, Mesobotox, y más.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="flex items-center gap-4 mb-3"><i class="fa-solid fa-droplet text-pink-400 text-2xl"></i><h4 class="font-semibold">Tratamientos</h4></div>
+                        <p class="text-sm text-gray-600">Limpieza profunda, Hidratación, Anti-edad, Tratamiento para acné, Oxigenante, Despigmentante y Regenerantes.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="flex items-center gap-4 mb-3"><i class="fa-solid fa-heart-pulse text-pink-400 text-2xl"></i><h4 class="font-semibold">Resultados</h4></div>
+                        <p class="text-sm text-gray-600">Protocolos personalizados con productos premium para pieles exigentes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Procedimientos -->
+            <div class="tab-panel hidden" data-panel="procedimientos">
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="service-card"><h4 class="font-semibold mb-2">Eliminación de Verrugas y Lunares</h4><p class="text-sm text-gray-600">Procedimientos seguros y precisos.</p></div>
+                    <div class="service-card"><h4 class="font-semibold mb-2">Blefaroplastía Sin Cirugía</h4><p class="text-sm text-gray-600">Rejuvenecimiento periocular no invasivo.</p></div>
+                    <div class="service-card"><h4 class="font-semibold mb-2">Lifting Facial & Corporal</h4><p class="text-sm text-gray-600">Técnicas avanzadas para elevar y reafirmar.</p></div>
+                </div>
+            </div>
+
+            <!-- Corporales -->
+            <div class="tab-panel hidden" data-panel="corporales">
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="service-card"><h4 class="font-semibold mb-2">Masajes</h4><p class="text-sm text-gray-600">Relajantes, Reductivos, Descontracturante, Velo de novia y más.</p></div>
+                    <div class="service-card"><h4 class="font-semibold mb-2">Tratamientos Corporales</h4><p class="text-sm text-gray-600">Cierre de costilla, Masaje premenstrual, Vendas frías.</p></div>
+                    <div class="service-card"><h4 class="font-semibold mb-2">Bienestar Integral</h4><p class="text-sm text-gray-600">Protocolos combinados para resultados óptimos.</p></div>
+                </div>
+            </div>
+
+            <!-- Uñas -->
+            <div class="tab-panel hidden" data-panel="uñas">
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="service-card"><h4 class="font-semibold mb-2">Uñas</h4><p class="text-sm text-gray-600">Acrílico, Polygel, Soft gel, Rubber, GELish, Diseños.</p></div>
+                    <div class="service-card"><h4 class="font-semibold mb-2">Pedicura</h4><p class="text-sm text-gray-600">Pedi Spa, Pedi Jelly, Pedi Sales, Vitaminas.</p></div>
+                    <div class="service-card"><h4 class="font-semibold mb-2">Cuidado Profesional</h4><p class="text-sm text-gray-600">Protocolos de higiene y diseño de tendencia.</p></div>
+                </div>
+            </div>
+
+            <!-- Mirada -->
+            <div class="tab-panel hidden" data-panel="mirada">
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="service-card"><h4 class="font-semibold mb-2">Extensiones de Pestañas</h4><p class="text-sm text-gray-600">Clásica, Efecto rímel, Híbrida, Hawaiana, Volumen 3D y 4D.</p></div>
+                    <div class="service-card"><h4 class="font-semibold mb-2">Lifting & Laminado</h4><p class="text-sm text-gray-600">Lifting de pestañas, Laminado y Perfilado de cejas.</p></div>
+                    <div class="service-card"><h4 class="font-semibold mb-2">Diseño de Mirada</h4><p class="text-sm text-gray-600">Transformaciones que enmarcan tu rostro.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact / Footer -->
+<footer id="contacto" class="bg-white border-t mt-12">
+    <div class="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-6 items-center">
+        <div>
+            <h4 class="text-xl font-bold">Reserva tu visita</h4>
+            <p class="text-sm text-gray-600">Atención personalizada. Horarios disponibles todo el año.</p>
+        </div>
+        <div class="flex items-center gap-4">
+            <a aria-label="WhatsApp" href="#" onclick="contactWhatsApp('Hola, deseo agendar una cita')" class="flex items-center gap-3 btn-primary">
+                <i class="fab fa-whatsapp text-xl"></i>
+                <span class="text-sm">WhatsApp</span>
+            </a>
+            <a href="https://www.instagram.com/brenkis.studio?igsh=MWIya2ltd2lyY2NhNg==" target="_blank" class="p-3 rounded-full gold-accent transition-transform duration-300 hover:-translate-y-1" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/share/1F3G9enMFa/" target="_blank" class="p-3 rounded-full gold-accent transition-transform duration-300 hover:-translate-y-1" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        </div>
+        <div class="text-right text-sm text-gray-500">
+            <div>Tel: +52 1 56 5977 5535</div>
+            <div class="mt-2">© 2024 Brenkis. Todos los derechos reservados.</div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Splash control
+    const splash = document.getElementById('splash');
+    document.getElementById('enterBtn').addEventListener('click', () => {
+        splash.classList.add('hidden');
+    });
+    window.addEventListener('load', ()=> setTimeout(()=> splash.classList.add('hidden'),4500));
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+            document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+            const target = btn.dataset.tab;
+            document.querySelectorAll('.tab-panel').forEach(p=>{p.classList.add('hidden');});
+            const panel = document.querySelector(`.tab-panel[data-panel="${target}"]`);
+            if(panel) panel.classList.remove('hidden');
+        });
+    });
+
+    // WhatsApp contact
+    function contactWhatsApp(text){
+        const msg = encodeURIComponent(text);
+        // Número pedido: +52 1 56 5977 5535 -> wa.me/5215659775535
+        window.open(`https://wa.me/5215659775535?text=${msg}`,'_blank');
+    }
+</script>
+
+
+
+</body>
+</html>
